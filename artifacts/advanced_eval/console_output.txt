@@ -1,0 +1,59 @@
+----------------------------------------------------------------------------------------------------
+CRPA Adaptive Beamforming for GNSS Anti-Jamming - Evaluation (Baseline v1.0)
+Dataset: /home/claude/repo_data/data/advanced | Scenarios: 30 | M = 4 | K = 1024 | fs = 1 MHz | f_RF = 1575.42 MHz | Reference direction: 0 deg
+Evaluation weights: w_eval = w / ||w||_2 | Beam pattern: normalized to its maximum, 0-360 deg, step 0.1 deg
+----------------------------------------------------------------------------------------------------
+
+1. Power table (linear)
+Scenario   Jammer  theta_J (deg)    P_J,in  P_N,in   P_J,out  P_N,out
+  S_0001       cw          9.675     428.6  0.9943 0.0009992   0.9651
+  S_0002    chirp          79.76 4.966e+06    1.04  0.002834    1.025
+  S_0003 combined          354.6 1.457e+05  0.9673 0.0006006    0.983
+  S_0004       cw          75.15 3.968e+05  0.9601  0.001051   0.9439
+  S_0005    chirp          5.543      1637   0.935  0.001915   0.9573
+  S_0006 combined          30.74 9.107e+05   1.003 0.0008712   0.9588
+  S_0007       cw          354.3     163.9  0.9992 0.0003486   0.9327
+  S_0008    chirp          320.5      7217   1.089 0.0004178    1.038
+  S_0009 combined          6.698     706.1   1.046 9.329e-05    1.071
+  S_0010       cw          142.2  6.51e+06  0.9943 0.0002916   0.9709
+
+2. Evaluation metrics
+Scenario  Jammer suppression (dB)  Input INR (dB)  Output INR (dB)  INR improvement (dB)  Null depth (dB)  Noise output power  ||w||2 before norm.  Response at 0 deg (dB) Status
+  S_0001                    56.32           26.35           -29.85                 56.19            27.10                0.97                 0.47                   -9.82   PASS
+  S_0002                    92.44           66.79           -25.58                 92.37            31.01                1.02                 1.80                   -0.60   PASS
+  S_0003                    83.85           51.78           -32.14                 83.92            37.11                0.98                 0.24                  -15.93   PASS
+  S_0004                    85.77           56.16           -29.53                 85.70            29.07                0.94                 1.90                   -0.25   PASS
+  S_0005                    59.32           32.43           -26.99                 59.42            26.96                0.96                 0.34                  -13.20   PASS
+  S_0006                    90.19           59.58           -30.42                 90.00            23.51                0.96                 1.39                   -2.12   PASS
+  S_0007                    56.72           22.15           -34.27                 56.42            21.96                0.93                 0.42                  -10.98   PASS
+  S_0008                    72.37           38.21           -33.95                 72.17            26.12                1.04                 1.68                   -0.70   PASS
+  S_0009                    68.79           28.29           -40.60                 68.89            19.32                1.07                 0.52                   -9.36   PASS
+  S_0010                   103.49           68.16           -35.22                103.38            21.52                0.97                 1.91                   -0.18   PASS
+... first 10 of 30 scenarios shown, all scenarios are in the CSV file
+
+3. Summary over all scenarios
+                          mean  median    min    max
+Jammer suppression (dB)  73.24   69.61  48.00 103.49
+Input INR (dB)           41.93   38.73  17.89  68.55
+Output INR (dB)         -31.29  -30.76 -40.60 -24.97
+INR improvement (dB)     73.22   69.91  48.26 103.38
+Null depth (dB)          26.06   26.02  13.28  37.11
+Noise output power        1.01    0.98   0.86   1.20
+||w||2 before norm.       1.14    1.44   0.24   2.00
+Response at 0 deg (dB)   -9.93   -9.59 -49.06  -0.00
+
+4. Summary by jammer type (median)
+jammer_type              chirp  combined     cw
+Jammer suppression (dB)  70.11     69.61  69.60
+Input INR (dB)           37.07     36.44  39.36
+Output INR (dB)         -29.33    -30.18 -33.05
+INR improvement (dB)     69.92     69.91  69.67
+Null depth (dB)          26.02     23.97  27.13
+Noise output power        1.03      1.02   0.96
+||w||2 before norm.       1.63      0.95   0.98
+Response at 0 deg (dB)   -4.76    -11.39 -10.40
+
+5. Computational complexity: O(M^2 K + G M^2), G ~ 750 angle evaluations per block
+
+6. Status: PASS 30 / FAILED 0 (PASS: Output INR <= 0 dB)
+----------------------------------------------------------------------------------------------------
