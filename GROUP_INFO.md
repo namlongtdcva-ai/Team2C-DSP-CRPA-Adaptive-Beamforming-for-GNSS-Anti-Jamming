@@ -9,9 +9,9 @@
 
 | Name | Student ID | Main responsibility | GitHub username |
 |---|---|---|---|
-| Le Quang The | 202514610 |  |  |
-| Le Nam Long | 202514580  |  |  |
-| Mai Hai An | 202514557 |  |  |
+| Le Quang The | 202514610 |  | QuangTheLe1412 |
+| Le Nam Long | 202514580  |  | Long |
+| Mai Hai An | 202514557 |  | Mhaaaaaa  |
 | Vu Thuan Phong | 2025514599 |  |  |
 
 ## Initial task allocation
