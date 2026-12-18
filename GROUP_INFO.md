@@ -9,10 +9,10 @@
 
 | Name | Student ID | Main responsibility | GitHub username |
 |---|---|---|---|
-| Le Quang The | 202514610 |  | QuangTheLe1412 |
-| Le Nam Long | 202514580  |  | Long |
-| Mai Hai An | 202514557 |  | Mhaaaaaa  |
-| Vu Thuan Phong | 2025514599 |  |  |
+| Le Quang The | 202514610 | Baseline & Poster | QuangTheLe1412 |
+| Le Nam Long | 202514580  | Dataset & algorithm | Long |
+| Mai Hai An | 202514557 | Web & baseline | Mhaaaaaa  |
+| Vu Thuan Phong | 2025514599 | Al usage & Poster | phongvtp7t8  |
 
 ## Initial task allocation
 
@@ -20,7 +20,7 @@ This is only the initial plan. Record all changes in the work log.
 
 | Area | Person responsible | Collaborators |
 |---|---|---|
-| Data generator |  |  |
-| Algorithm |  |  |
-| Evaluator/testing |  |  |
-| Documentation/demo |  |  |
+| Data generator | Le Nam Long  | Le Quang The  |
+| Algorithm | Le Nam Long | Mai Hai An  |
+| Evaluator/testing | Le Nam Long | Vu Thuan Phong |
+| Documentation/demo | Le Quang The | Mai Hai An  |
