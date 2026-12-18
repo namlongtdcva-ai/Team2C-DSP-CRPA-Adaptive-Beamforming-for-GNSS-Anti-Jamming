@@ -1,23 +1,22 @@
 project:
   name: "DSP Challenge"
-  group_id: "TODO"
-  topic: "TODO"
+  group_id: "Team2C"
+  topic: "CRPA Adaptive Beamforming for GNSS Anti-Jamming"
   interface_version: "0.1.0"
 
 runtime:
-  language: "TODO"
-  entrypoint: "TODO"
-  command: "TODO"
-  max_runtime_seconds: null
+  language: "Python 3.10+ (numpy, scipy, pandas, matplotlib)"
+  entrypoint: "evaluate.py"
+  command: "python evaluate.py --data data/baseline --algo algorithm.py:beamform --out artifacts/baseline_eval"
+  max_runtime_seconds: 120
 
 data:
-  sampling_rate_hz: null
-  units: "TODO"
-  baseline_generator_command: "TODO"
-  advanced_generator_command: "TODO"
+  sampling_rate_hz: 1000000
+  units: "X, X_J, X_N, s_J: complex baseband, linear amplitude, noise power 1 per antenna; theta_J in degrees (0 = +X, counter-clockwise); antenna_positions and wavelength in metres; frequencies in Hz"
+  baseline_generator_command: "python dataset_generator.py --out data/baseline --n 1000 --seed 2026 --team A --split"
+  advanced_generator_command: "python dataset_generator.py --out data/advanced --n 30 --seed 2026 --team S --stress --split"
 
 evaluation:
-  command: "TODO"
-  primary_metric: "TODO"
-  higher_is_better: null
-
+  command: "python evaluate.py --data data/baseline --algo algorithm.py:beamform --out artifacts/baseline_eval"
+  primary_metric: "inr_improvement_db (median over all scenarios)"
+  higher_is_better: true
