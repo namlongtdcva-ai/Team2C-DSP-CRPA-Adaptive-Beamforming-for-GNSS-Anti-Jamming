@@ -1,1 +1,140 @@
-.....
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CRPA Adaptive Beamforming</title>
+  <link rel="stylesheet" href="assets/style.css" />
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$']] }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <header>
+    <h1>CRPA Adaptive Beamforming</h1>
+    <p>Quy ước mảng tròn 4 phần tử ($1575{,}42\text{ MHz}$, $f_s = 1\text{ MHz}$, $K = 1024$), dải Nyquist $[-500, 500)\text{ kHz}$.</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>1. Kiến thức nền tảng &amp; Cấu hình chung</h2>
+      <p>Hệ thống dùng <strong>Adaptive Beamforming</strong> trên mảng tròn đều <strong>UCA ($M=4$)</strong> trên mặt phẳng XY. Mỗi kịch bản chỉ gồm <strong>1 nguồn jammer</strong> (kể cả composite cùng nguồn) và <strong>nhiễu nền Gaussian phức</strong>, không có tín hiệu vệ tinh GNSS.</p>
+      <div class="table-wrap">
+        <table class="compact-table">
+          <thead>
+            <tr><th>Thông số</th><th>Quy định Baseline</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Mảng anten</td><td>UCA – Uniform Circular Array</td></tr>
+            <tr><td>Số anten</td><td>$M = 4$</td></tr>
+            <tr><td>Mặt phẳng</td><td>XY</td></tr>
+            <tr><td>Tần số RF</td><td>$1575{,}42\text{ MHz}$</td></tr>
+            <tr><td>Bước sóng</td><td>$\lambda \approx 19{,}03\text{ cm}$</td></tr>
+            <tr><td>Khoảng cách anten liền kề</td><td>$d = \lambda/2$</td></tr>
+            <tr><td>Bán kính UCA</td><td>$R = d/\sqrt{2} = \lambda/(2\sqrt{2})$</td></tr>
+            <tr><td>Lấy mẫu ($f_s$)</td><td>$f_s = 1\text{ MHz}$</td></tr>
+            <tr><td>Số mẫu mỗi anten ($K$)</td><td>$K = 1024$ mẫu/kênh</td></tr>
+            <tr><td>Nhiễu nền</td><td>Gaussian noise phức ($\sigma^2 = 1$)</td></tr>
+            <tr><td>Số kịch bản baseline</td><td>$1000$ kịch bản</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>2. Sơ đồ hình học mảng tròn UCA-4</h2>
+      <div class="grid-2">
+        <div class="box center-box">
+          <h3>Bố trí 4 anten (mặt phẳng XY)</h3>
+          <svg class="mini-svg" viewBox="0 0 260 225" aria-label="Sơ đồ mảng tròn 4 anten">
+            <circle cx="130" cy="112" r="66" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5 4"/>
+            <line x1="32" y1="112" x2="228" y2="112" stroke="#475569" stroke-width="1.2"/>
+            <line x1="130" y1="18" x2="130" y2="206" stroke="#475569" stroke-width="1.2"/>
+            <text x="208" y="106" fill="#94a3b8" font-size="11">+X (0°)</text>
+            <text x="136" y="26" fill="#94a3b8" font-size="11">+Y (90°)</text>
+            <circle cx="130" cy="46" r="7" fill="#22c55e"/>
+            <text x="142" y="44" fill="#e2e8f0" font-size="11">A1 (90°)</text>
+            <circle cx="196" cy="112" r="7" fill="#22c55e"/>
+            <text x="156" y="130" fill="#e2e8f0" font-size="11">A2 (0°)</text>
+            <circle cx="130" cy="178" r="7" fill="#22c55e"/>
+            <text x="142" y="193" fill="#e2e8f0" font-size="11">A3 (270°)</text>
+            <circle cx="64" cy="112" r="7" fill="#22c55e"/>
+            <text x="20" y="130" fill="#e2e8f0" font-size="11">A4 (180°)</text>
+            <text x="135" y="106" fill="#38bdf8" font-size="10">R = λ/(2√2)</text>
+          </svg>
+        </div>
+
+        <div class="box">
+          <h3>Quy ước pha &amp; lưu ý hình học</h3>
+          <ul>
+            <li>Vector lái mảng: $a_m(\theta) = \exp\!\left(-j 2\pi \frac{R}{\lambda} \cos(\theta - \phi_m)\right)$ với $\phi = [90^\circ, 0^\circ, 270^\circ, 180^\circ]$.</li>
+            <li>Đầu ra bộ tạo búp sóng: $y[n] = \mathbf{w}^H \mathbf{x}[n]$, chuẩn hóa $\Vert{}\mathbf{w}\Vert{}_2 = 1$ để giữ công suất nhiễu nền đầu ra bằng $\sigma^2 = 1$.</li>
+            <li>Với $d = \lambda/2$, các cặp đường chéo $(45^\circ, 225^\circ)$ và $(135^\circ, 315^\circ)$ có $\mathbf{a}(\theta + 180^\circ) = -\mathbf{a}(\theta)$, nên khi có sai lệch kênh góc ước lượng $\hat{\theta}_e$ có thể lệch $180^\circ$ nhưng vẫn nằm đúng không gian null.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>3. Bảng điều khiển mô phỏng tương tác</h2>
+      <div class="slider-grid">
+        <div class="control-item">
+          <div class="control-head">
+            <label for="jammerKind">Dạng jammer</label>
+          </div>
+          <select id="jammerKind">
+            <option value="CW (+100 kHz)">CW (+100 kHz)</option>
+            <option value="Chirp (center 100 kHz)">Chirp (center 100 kHz)</option>
+            <option value="Composite (CW + Chirp)">Composite (CW + Chirp)</option>
+          </select>
+        </div>
+
+        <div class="control-item">
+          <div class="control-head">
+            <label for="jnrSlider">JNR đầu vào</label>
+            <strong id="jnrVal">40 dB</strong>
+          </div>
+          <input id="jnrSlider" type="range" min="10" max="70" step="1" value="40" />
+        </div>
+
+        <div class="control-item">
+          <div class="control-head">
+            <label for="aoaSlider">Góc tới thật $\theta_J$</label>
+            <strong id="aoaVal">180.0°</strong>
+          </div>
+          <input id="aoaSlider" type="range" min="0" max="360" step="0.1" value="180" />
+        </div>
+
+        <div class="control-item">
+          <div class="control-head">
+            <label for="bwSlider" id="bwLabel">Tần số CW (f<sub>J</sub>)</label>
+            <strong id="bwVal">100 kHz</strong>
+          </div>
+          <input id="bwSlider" type="range" min="-600" max="650" step="10" value="100" />
+        </div>
+      </div>
+
+      <label class="toggle-row" for="mismatchToggle">
+        <input type="checkbox" id="mismatchToggle" />
+        <span>Giả lập <strong>lệch kênh anten</strong> (sai lệch biên độ $\sigma = 0{,}5\text{ dB}$, pha $\sigma = 5^\circ$ – tự động kích hoạt dự phòng Eigen-projection khi $\text{dev} &gt; 10\cdot\text{dev}_{\text{nhiễu}}$)</span>
+      </label>
+
+      <div class="btn-row">
+        <button id="btnEval" type="button">Chạy mô phỏng &amp; Tính toán</button>
+        <button id="btnSample1" class="secondary" type="button">Mẫu 1: CW</button>
+        <button id="btnSample2" class="secondary" type="button">Mẫu 2: Chirp</button>
+        <button id="btnSample3" class="secondary" type="button">Mẫu 3: Composite</button>
+        <button id="btnOutOfBand" class="secondary" type="button">Mẫu 4: Ngoài Nyquist</button>
+        <button id="btnReset" class="secondary" type="button">Ẩn kết quả</button>
+      </div>
+
+      <div class="out-box hidden" id="resultBox"></div>
+    </section>
+  </main>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
