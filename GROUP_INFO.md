@@ -20,7 +20,8 @@ This is only the initial plan. Record all changes in the work log.
 
 | Area | Person responsible | Collaborators |
 |---|---|---|
-| Data generator | Le Nam Long  | Le Quang The  |
-| Algorithm | Le Nam Long | Mai Hai An  |
-| Evaluator/testing | Le Nam Long | Vu Thuan Phong |
+| Data generator | Le Nam Long  | Le Quang The  | Vu Thuan Phong | Mai Hai An |
+| Algorithm | Le Nam Long | Mai Hai An  | Le Quang The |
+| Evaluator/testing | Le Nam Long | Vu Thuan Phong | Mai Hai An |
 | Documentation/demo | Le Quang The | Mai Hai An  |
+| Web | Mai Hai An | 
