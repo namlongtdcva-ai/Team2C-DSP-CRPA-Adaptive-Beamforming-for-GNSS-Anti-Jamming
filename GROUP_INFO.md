@@ -25,3 +25,4 @@ This is only the initial plan. Record all changes in the work log.
 | Evaluator/testing | Le Nam Long | Vu Thuan Phong | Mai Hai An |
 | Documentation/demo | Le Quang The | Mai Hai An  |
 | Web | Mai Hai An | 
+| Poster | Le Quang The | Vu Thuan Phong |
